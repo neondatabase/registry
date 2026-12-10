@@ -1,3 +1,11 @@
+<p align="center">
+  <a href="https://neon.com"><img width="250px" alt="Neon logo" src="./assets/neon-logo.svg"></a>
+</p>
+
+<p align="center">
+  <a href="https://neon.com">Website</a> | <a href="https://neon.com/functions/templates">Browse templates</a>
+</p>
+
 # Neon Function Registry
 
 Templates for `neon functions new`. Each folder here is one template: a `template.json` and the
