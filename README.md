@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://neon.com">Website</a> · <a href="https://neon.com/functions/templates">Browse templates</a>
+  <a href="https://neon.com">Website</a> | <a href="https://neon.com/functions/templates">Browse templates</a>
 </p>
 
 # Neon Function Registry
