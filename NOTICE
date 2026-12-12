@@ -1,0 +1,243 @@
+Copyright (2026) Databricks, Inc. This Software includes software developed at Databricks (https://www.databricks.com/) and its use is subject to the included LICENSE file.
+
+Dependencies are grouped below by license. The full text of each license is available via the link in the section header.
+
+MIT License
+
+This Software contains code from the following open source projects, licensed under the MIT license (https://opensource.org/licenses/MIT).
+
+Package: @chat-adapter/slack
+Project URL: https://github.com/vercel/chat
+Copyright: Copyright (c) 2026 Vercel, Inc.
+
+Package: @chat-adapter/state-pg
+Project URL: https://github.com/vercel/chat
+Copyright: Copyright (c) 2026 Vercel, Inc.
+
+Package: @chat-adapter/telegram
+Project URL: https://github.com/vercel/chat
+Copyright: Copyright (c) 2026 Vercel, Inc.
+
+Package: @chat-adapter/web
+Project URL: https://github.com/vercel/chat
+Copyright: Copyright (c) 2026 Vercel, Inc.
+
+Package: @hono/swagger-ui
+Project URL: https://github.com/honojs/middleware
+Copyright: Copyright (c) 2022 - present, Yusuke Wada and Hono contributors
+
+Package: @hono/zod-openapi
+Project URL: https://github.com/honojs/middleware
+Copyright: Copyright (c) 2022 - present, Yusuke Wada and Hono contributors
+
+Package: @hono/zod-validator
+Project URL: https://github.com/honojs/middleware
+Copyright: Copyright (c) 2022 - present, Yusuke Wada and Hono contributors
+
+Package: @modelcontextprotocol/sdk
+Project URL: https://github.com/modelcontextprotocol/typescript-sdk
+Copyright: Copyright (c) 2024 Anthropic, PBC
+
+Package: @openai/agents
+Project URL: https://github.com/openai/openai-agents-js
+Copyright: Copyright (c) 2025 OpenAI
+
+Package: @sentry/node
+Project URL: https://github.com/getsentry/sentry-javascript
+Copyright: Copyright (c) 2019 Functional Software, Inc. dba Sentry
+
+Package: @tanstack/ai-neon
+Project URL: https://github.com/TanStack/ai
+Copyright: Copyright (c) 2025 Tanner Linsley
+
+Package: @tanstack/ai
+Project URL: https://github.com/TanStack/ai
+Copyright: Copyright (c) 2025 Tanner Linsley
+
+Package: @types/pg
+Project URL: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/pg
+Copyright: Copyright (c) Microsoft Corporation.
+
+Package: @types/turndown
+Project URL: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/turndown
+Copyright: Copyright (c) Microsoft Corporation.
+
+Package: @upstash/workflow
+Project URL: https://github.com/upstash/workflow-js
+Copyright: Copyright (c) 2024 Upstash, Inc.
+
+Package: @usenotra/sdk
+Project URL: https://github.com/usenotra/typescript-sdk
+Copyright: Copyright (c) 2026 Notra
+
+Package: @workos/sync-postgres
+Project URL: https://github.com/workos/sync-engine
+Copyright: Copyright (c) 2026 WorkOS
+
+Package: aiinbx
+Project URL: https://github.com/aiinbx/aiinbx-ts
+Copyright: Copyright (c) 2026 AI Inbx
+
+Package: chat
+Project URL: https://github.com/vercel/chat
+Copyright: Copyright (c) 2026 Vercel, Inc.
+
+Package: hono
+Project URL: https://github.com/honojs/hono
+Copyright: Copyright (c) 2021 - present, Yusuke Wada and Hono contributors
+
+Package: jalco-drop
+Project URL: https://github.com/jal-co/jalco-drop
+Copyright: Copyright (c) 2026 Justin Levine
+
+Package: jose
+Project URL: https://github.com/panva/jose
+Copyright: Copyright (c) 2018 Filip Skokan
+
+Package: mcp-use
+Project URL: https://github.com/mcp-use/mcp-use
+Copyright: Copyright (c) 2025 pietrozullo
+
+Package: pg
+Project URL: https://github.com/brianc/node-postgres
+Copyright: Copyright (c) 2010 - 2021 Brian Carlson
+
+Package: resend
+Project URL: https://github.com/resend/resend-node
+Copyright: Copyright (c) 2023 Plus Five Five, Inc.
+
+Package: turndown
+Project URL: https://github.com/mixmark-io/turndown
+Copyright: Copyright (c) 2017 Dom Christie
+
+Package: undici
+Project URL: https://github.com/nodejs/undici
+Copyright: Copyright (c) Matteo Collina and Undici contributors
+
+Package: zod
+Project URL: https://github.com/colinhacks/zod
+Copyright: Copyright (c) 2025 Colin McDonnell
+
+Package: freestyle
+Project URL: https://github.com/freestyle-sh
+Copyright: Copyright (c) 2024 freestyle-sh
+
+Package: groundmail
+Project URL: https://github.com/Groundmail
+Copyright: Copyright groundmail Authors.
+
+Package: loops
+Project URL: https://github.com/loops-so/loops-js
+Copyright: Copyright (c) 2024 Loops
+
+ISC License
+
+This Software contains code from the following open source projects, licensed under the ISC license (https://opensource.org/licenses/ISC).
+
+Package: linkedom
+Project URL: https://github.com/WebReflection/linkedom
+Copyright: Copyright (c) 2021, Andrea Giammarchi, @WebReflection
+
+Apache License 2.0
+
+This Software contains code from the following open source projects, licensed under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+
+Package: @aws-sdk/client-s3
+Project URL: https://github.com/aws/aws-sdk-js-v3
+Copyright: Copyright 2018 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+
+Package: @aws-sdk/s3-request-presigner
+Project URL: https://github.com/aws/aws-sdk-js-v3
+Copyright: Copyright 2018 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+
+Package: @mastra/ai-sdk
+Project URL: https://github.com/mastra-ai/mastra
+Copyright: Copyright (c) 2025 Kepler Software, Inc.
+
+Package: @mastra/core
+Project URL: https://github.com/mastra-ai/mastra
+Copyright: Copyright (c) 2025 Kepler Software, Inc.
+
+Package: @mastra/memory
+Project URL: https://github.com/mastra-ai/mastra
+Copyright: Copyright (c) 2025 Kepler Software, Inc.
+
+Package: @mastra/pg
+Project URL: https://github.com/mastra-ai/mastra
+Copyright: Copyright (c) 2025 Kepler Software, Inc.
+
+Package: @modelcontextprotocol/server
+Project URL: https://github.com/modelcontextprotocol/typescript-sdk
+Copyright: Copyright (c) 2024 Anthropic, PBC
+
+Package: @mozilla/readability
+Project URL: https://github.com/mozilla/readability
+Copyright: Copyright (c) 2010 Arc90 Inc
+
+Package: @neon/ai-sdk-provider
+Project URL: https://github.com/neondatabase/neon-pkgs
+Copyright: Copyright @neon/ai-sdk-provider Authors.
+
+Package: @neon/durable-streams
+Project URL: https://github.com/neondatabase/neon-pkgs
+Copyright: Copyright 2026 Databricks, Inc.
+
+Package: @neon/functions
+Project URL: https://github.com/neondatabase/neon-pkgs
+Copyright: Copyright @neon/functions Authors.
+
+Package: @neon/realtime
+Project URL: https://github.com/neondatabase/neon-pkgs
+Copyright: Copyright @neon/realtime Authors.
+
+Package: @opentelemetry/api
+Project URL: https://github.com/open-telemetry/opentelemetry-js
+Copyright: Copyright @opentelemetry/api Authors.
+
+Package: @x402/core
+Project URL: https://github.com/x402-foundation/x402
+Copyright: Copyright 2026 x402 Foundation
+
+Package: @x402/evm
+Project URL: https://github.com/x402-foundation/x402
+Copyright: Copyright 2026 x402 Foundation
+
+Package: @x402/hono
+Project URL: https://github.com/x402-foundation/x402
+Copyright: Copyright 2026 x402 Foundation
+
+Package: ai
+Project URL: https://github.com/vercel/ai
+Copyright: Copyright 2023 Vercel, Inc.
+
+Package: context.dev
+Project URL: https://github.com/context-dot-dev/context-typescript-sdk
+Copyright: Copyright 2026 Context Dev
+
+Package: drizzle-orm
+Project URL: https://github.com/drizzle-team/drizzle-orm
+Copyright: Copyright drizzle-orm Authors.
+
+Package: inngest
+Project URL: https://github.com/inngest/inngest-js
+Copyright: Copyright 2022 Inngest Inc.
+
+Package: lobstrio
+Project URL: https://github.com/lobstrio/lobstrio-node
+Copyright: Copyright LOBSTR SAS.
+
+Package: openai
+Project URL: https://github.com/openai/openai-node
+Copyright: Copyright 2025 OpenAI
+
+Package: sharp
+Project URL: https://github.com/lovell/sharp
+Copyright: Copyright 2013 Lovell Fuller and others.
+
+Package: @google/adk
+Project URL: https://github.com/google/adk-js
+Copyright: Copyright 2025 Google LLC
+
+Package: @neon/oauth
+Project URL: https://github.com/neondatabase/neon-pkgs
+Copyright: Copyright @neon/oauth Authors.
