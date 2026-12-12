@@ -56,11 +56,11 @@ Copyright: Copyright (c) 2025 Tanner Linsley
 
 Package: @types/pg
 Project URL: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/pg
-Copyright: Copyright @types/pg Authors.
+Copyright: Copyright (c) Microsoft Corporation.
 
 Package: @types/turndown
 Project URL: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/turndown
-Copyright: Copyright @types/turndown Authors.
+Copyright: Copyright (c) Microsoft Corporation.
 
 Package: @upstash/workflow
 Project URL: https://github.com/upstash/workflow-js
@@ -180,7 +180,7 @@ Copyright: Copyright @neon/ai-sdk-provider Authors.
 
 Package: @neon/durable-streams
 Project URL: https://github.com/neondatabase/neon-pkgs
-Copyright: Copyright @neon/durable-streams Authors.
+Copyright: Copyright 2026 Databricks, Inc.
 
 Package: @neon/functions
 Project URL: https://github.com/neondatabase/neon-pkgs
@@ -224,7 +224,7 @@ Copyright: Copyright 2022 Inngest Inc.
 
 Package: lobstrio
 Project URL: https://github.com/lobstrio/lobstrio-node
-Copyright: Copyright lobstrio Authors.
+Copyright: Copyright LOBSTR SAS.
 
 Package: openai
 Project URL: https://github.com/openai/openai-node
