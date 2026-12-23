@@ -8,7 +8,8 @@
 //   - `neon functions new <id> --all-operations` scaffolds it into an empty project, which also
 //     reads each `<module>.neon.ts` and validates `template.json` against the schema neon.com
 //     serves
-//   - the `neon.ts` that scaffold writes loads with `@neon/config`
+//   - the `neon.ts` that scaffold writes loads with `@neon/config`, and declares a python314
+//     template's function with that runtime
 //
 // Runtime: Node 20.19 or later, or Bun. npm installs the checker's own dependencies into a temporary
 // directory, through whatever registry npm is configured for.
@@ -189,7 +190,11 @@ async function main() {
           for (const v of unset) process.env[v.name] = "check-registry";
           try {
             const { config } = await loadConfigFromFile({ path: path.join(project, "neon.ts") });
-            if (Object.keys(config.functions ?? {}).length === 0) problems.push("the scaffolded neon.ts declares no function");
+            const declared = Object.values(config.functions ?? {});
+            if (declared.length === 0) problems.push("the scaffolded neon.ts declares no function");
+            if (template.runtime === "python314" && !declared.every((fn) => fn.runtime === "python314")) {
+              problems.push('the scaffolded neon.ts does not declare the function with runtime: "python314"');
+            }
           } catch (error) {
             problems.push(`the scaffolded neon.ts does not load: ${error instanceof Error ? error.message : error}`);
           } finally {
