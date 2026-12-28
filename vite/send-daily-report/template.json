@@ -1,0 +1,33 @@
+{
+	"$schema": "https://neon.com/functions/registry/schemas/template.schema.json",
+	"id": "send-daily-report",
+	"provider": "Neon",
+	"title": "Send a daily report to Slack or email",
+	"description": "On a schedule, count the sign-ups and sign-ins of the last 24 hours and send them to Slack or by email with Resend.",
+	"categories": ["observability", "email"],
+	"layout": "router",
+	"dependencies": [],
+	"environment": [
+		{
+			"name": "SLACK_WEBHOOK_URL",
+			"description": "Slack incoming webhook URL for the channel that gets the report. Set this, or the three variables for email, or all four.",
+			"required": false
+		},
+		{
+			"name": "RESEND_API_KEY",
+			"description": "Resend API key with permission to send email.",
+			"required": false
+		},
+		{
+			"name": "REPORT_EMAIL_TO",
+			"description": "Recipient of the report. Separate several addresses with commas.",
+			"required": false
+		},
+		{
+			"name": "REPORT_FROM_EMAIL",
+			"description": "Sender of the report, on a domain that you verified in Resend.",
+			"required": false
+		}
+	],
+	"features": ["postgres", "auth", { "id": "function-triggers", "types": ["schedule"] }]
+}
