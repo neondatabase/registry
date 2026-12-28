@@ -27,7 +27,7 @@ neon functions add --template file-upload
 | `scripts` | `package.json` scripts to run after the edits, each as a list of words |
 | `plain` | The template that the CLI names in a project without `@neon/vite` |
 
-All fields are required. The CLI refuses to install a feature when one of its files exists, and it puts everything back when the packages can't be installed. It answers a field that it doesn't know with a request to update.
+All fields are required. The CLI refuses to install a feature when one of its files exists. When the packages can't be installed, it removes the new files and restores `neon.ts`, `package.json` and the lockfile. A field that it doesn't know makes it ask for an update of the CLI.
 
 ## Test a change
 
