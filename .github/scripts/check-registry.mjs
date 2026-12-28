@@ -7,7 +7,7 @@
 //   - every file it names exists, and every `<module>.neon.ts` sits next to a module it ships
 //   - `neon functions new <id> --all-operations` scaffolds it into an empty project, which also
 //     reads each `<module>.neon.ts` and validates `template.json` against the schema neon.com
-//     serves, as every CLI does
+//     serves
 //   - the `neon.ts` that scaffold writes loads with `@neon/config`
 //
 // Runtime: Node 20.19 or later, or Bun. npm installs the checker's own dependencies into a temporary
@@ -137,6 +137,10 @@ async function main() {
     console.log(`Checking ${entries.length} templates with neon ${version}.`);
 
     for (const entry of entries) {
+      if (entry.source) {
+        console.log(`skip  ${entry.id} (its files are in ${entry.source.github.owner}/${entry.source.github.repo})`);
+        continue;
+      }
       const templateFile = path.join(repoRoot, entry.path);
       const templateDir = path.dirname(templateFile);
       const problems = [];

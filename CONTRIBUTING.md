@@ -400,8 +400,8 @@ node .github/scripts/check-registry.mjs <id>       # one template
 
 It checks the schemas, the registry entry, and that each `<module>.neon.ts` sits next to a module
 the template ships. Then it runs `neon functions new <id> --all-operations` into an empty project
-and loads the `neon.ts` that writes. `NEON_CLI` sets the CLI command (`npx -y neon@latest` by
-default; 9.20.0 or later).
+and loads the `neon.ts` that writes. It skips an entry that sets `source`. `NEON_CLI` sets the CLI
+command (`npx -y neon@latest` by default; 9.20.0 or later).
 
 ## Review checklist
 
