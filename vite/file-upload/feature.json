@@ -20,11 +20,11 @@
 		"verify/files.test.ts"
 	],
 	"steps": [
-		"server/db/schema.ts: export * from \"./files\";",
+		"server/db/schema.ts: add export * from \"./files\";",
 		"shared/api.ts: import { files } from \"./files\"; and pass files to .add(...), next to the other groups",
-		"functions/api.ts: add fileHandlers from \"@/server/files\" to the handlers, and Storage.layer from \"@/server/storage\" to the services",
-		"web/lib/session.ts: import { createFiles } from \"@/web/collections/files\"; and add files: await createFiles(realtime, client, reconnect) to what open() returns",
+		"functions/api.ts: import { fileHandlers } from \"@/server/files\"; import { Storage } from \"@/server/storage\"; and add fileHandlers to the first Layer.mergeAll(...) and Storage.layer to the second",
+		"web/lib/session.ts: import { createFiles } from \"@/web/collections/files\"; add files: await createFiles(realtime, client, reconnect) to what open() returns; and add await next.files.preload(); after await next.tasks.preload(); in replace()",
 		"web/routes/home.tsx: import { Files } from \"@/web/components/files\"; add files to the props of Home, and render <Files files={files} />"
 	],
-	"scripts": [["db:generate", "--name", "files"], ["setup"]]
+	"scripts": [["db:generate", "--name", "files"], ["setup"], ["dev"], ["deploy"]]
 }
