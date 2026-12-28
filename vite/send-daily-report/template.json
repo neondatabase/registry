@@ -3,7 +3,7 @@
 	"id": "send-daily-report",
 	"provider": "Neon",
 	"title": "Send a daily report to Slack or email",
-	"description": "On a schedule, count the sign-ups and sign-ins of the last 24 hours and send them to Slack or by email with Resend.",
+	"description": "On a schedule, count the sign-ups of the last 24 hours and all users, and send the numbers to Slack or by email with Resend.",
 	"categories": ["observability", "email"],
 	"layout": "router",
 	"dependencies": [],

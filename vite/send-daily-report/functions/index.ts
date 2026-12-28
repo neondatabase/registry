@@ -12,9 +12,9 @@ const lines: { title: string; query: (start: Date, end: Date) => SQL }[] = [
       sql`select count(*)::int as count from neon_auth."user" where "createdAt" >= ${start} and "createdAt" < ${end}`,
   },
   {
-    title: "Sign-ins",
-    query: (start, end) =>
-      sql`select count(*)::int as count from neon_auth.session where "createdAt" >= ${start} and "createdAt" < ${end}`,
+    title: "Users in total",
+    query: (_start, end) =>
+      sql`select count(*)::int as count from neon_auth."user" where "createdAt" < ${end}`,
   },
 ];
 
@@ -25,12 +25,14 @@ class NotSent extends Data.TaggedError("NotSent")<{
   readonly cause?: unknown;
 }> {}
 
-const variable = (name: string) =>
-  Config.Redacted(name).pipe(Config.withDefault(Redacted.make("")));
-
 const channels = Config.all({
-  slack: variable("SLACK_WEBHOOK_URL"),
-  resend: variable("RESEND_API_KEY"),
+  slack: Config.URL("SLACK_WEBHOOK_URL").pipe(
+    Config.map((url) => Redacted.make(url.href)),
+    Config.withDefault(Redacted.make("")),
+  ),
+  resend: Config.Redacted("RESEND_API_KEY").pipe(
+    Config.withDefault(Redacted.make("")),
+  ),
   to: Config.String("REPORT_EMAIL_TO").pipe(Config.withDefault("")),
   from: Config.String("REPORT_FROM_EMAIL").pipe(Config.withDefault("")),
 });
@@ -54,18 +56,24 @@ const post = Effect.fn("report.post")(function* (
       new NotSent({ message: `${service} did not answer`, cause }),
   });
   if (!response.ok) {
+    const answer = yield* Effect.promise(() => response.text().catch(() => ""));
+    // Resend has sent this report already, and the numbers changed since then.
+    if (answer.includes("invalid_idempotent_request")) return;
     return yield* new NotSent({
-      message: `${service} answered ${response.status}`,
+      message: `${service} answered ${response.status}: ${answer.slice(0, 200)}`,
     });
   }
 });
 
 /** Sends the report of the 24 hours before `end`, and returns where it went. */
-const sendReport = Effect.fn("report.send")(function* (end: Date) {
+const sendReport = Effect.fn("report.send")(function* (
+  end: Date,
+  trigger: string,
+) {
   const { slack, resend, to, from } = yield* channels;
-  const email = Redacted.value(resend) !== "" && to !== "" && from !== "";
+  const email = Redacted.value(resend) !== "";
   const chat = Redacted.value(slack) !== "";
-  if (!email && !chat) {
+  if (email ? to === "" || from === "" : !chat) {
     return yield* new NotSent({
       message:
         "Set SLACK_WEBHOOK_URL, or RESEND_API_KEY, REPORT_EMAIL_TO and REPORT_FROM_EMAIL, and deploy again",
@@ -96,7 +104,7 @@ const sendReport = Effect.fn("report.send")(function* (end: Date) {
       },
       {
         authorization: `Bearer ${Redacted.value(resend)}`,
-        "idempotency-key": `${process.env.NEON_BRANCH_ID}-${end.toISOString()}`,
+        "idempotency-key": `${process.env.NEON_BRANCH_ID}-${trigger}-${end.toISOString()}`,
       },
     );
   }
@@ -114,6 +122,9 @@ export default async function report(request: Request): Promise<Response> {
   if (delivery.invocation.type !== "schedule") {
     return new Response("Expected a schedule", { status: 400 });
   }
-  const end = new Date(delivery.invocation.data.scheduledAt);
-  return Response.json({ sent: await runtime.runPromise(sendReport(end)) });
+  const { data, trigger } = delivery.invocation;
+  const send = sendReport(new Date(data.scheduledAt), trigger.id).pipe(
+    Effect.tapCause(Effect.logError),
+  );
+  return Response.json({ sent: await runtime.runPromise(send) });
 }
