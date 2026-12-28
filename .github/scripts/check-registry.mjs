@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Checks every Function Registry template the way `neon functions new` reads it.
 //
-// For each template in registry/registry.json:
+// For each template in registry.json:
 //   - its folder, `template.json` id, and registry entry agree, and no template folder is unlisted
-//   - `registry.json` and `template.json` match the schemas in registry/schemas/
-//   - every module it names exists, and every `<module>.neon.ts` sits next to a module it ships
+//   - `registry.json` and `template.json` match the schemas in schemas/
+//   - every file it names exists, and every `<module>.neon.ts` sits next to a module it ships
 //   - `neon functions new <id> --all-operations` scaffolds it into an empty project, which also
 //     reads each `<module>.neon.ts` and validates `template.json` against the schema neon.com
 //     serves, as every CLI does
@@ -18,8 +18,8 @@
 //   node .github/scripts/check-registry.mjs basic sentry    # only these
 //
 // Environment:
-//   NEON_CLI   the command that runs the Neon CLI, 9.14.0 or later (the first that reads a
-//              template's neon.ts). Defaults to `npx -y neon@latest`.
+//   NEON_CLI   the command that runs the Neon CLI, 9.20.0 or later (the first that scaffolds
+//              Python templates). Defaults to `npx -y neon@latest`.
 
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -30,15 +30,14 @@ import { pathToFileURL } from "node:url";
 const DEPENDENCIES = [
   "ajv@8.20.0",
   "ajv-formats@3.0.1",
-  "@neon/config@1.14.8",
-  "@neon/config-runtime@1.13.0",
+  "@neon/config@1.20.0",
+  "@neon/config-runtime@1.18.2",
 ];
-const MIN_CLI = [9, 14, 0];
+const MIN_CLI = [9, 20, 0];
 
 const repoRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], {
   encoding: "utf8",
 }).trim();
-const registryDir = path.join(repoRoot, "registry");
 const isCI = Boolean(process.env.GITHUB_ACTIONS);
 const cli = (process.env.NEON_CLI ?? "npx -y neon@latest").split(" ");
 
@@ -69,7 +68,7 @@ function assertCliVersion() {
     (parts[0] - MIN_CLI[0] || parts[1] - MIN_CLI[1] || parts[2] - MIN_CLI[2]) >= 0;
   if (result.status !== 0 || !newer) {
     throw new Error(
-      `NEON_CLI (${cli.join(" ")}) must run neon ${MIN_CLI.join(".")} or later, which reads a template's neon.ts. It printed: ${(result.stdout + result.stderr).trim() || "nothing"}`,
+      `NEON_CLI (${cli.join(" ")}) must run neon ${MIN_CLI.join(".")} or later, which scaffolds Python templates. It printed: ${(result.stdout + result.stderr).trim() || "nothing"}`,
     );
   }
   return version;
@@ -89,9 +88,11 @@ function installDependencies(dir) {
 
 const load = (dir, specifier) => import(pathToFileURL(path.join(dir, "node_modules", specifier)).href);
 
-/** The modules a template ships: each operation's source, or `functions/index.ts` without operations. */
-const modulesOf = (template) =>
-  template.operations?.length ? template.operations.map((op) => op.source) : ["functions/index.ts"];
+/** What a template ships: a Python template's `files`, each operation's source, or `functions/index.ts`. */
+const modulesOf = (template) => {
+  if (template.runtime === "python314") return (template.files ?? []).map((file) => `functions/${file}`);
+  return template.operations?.length ? template.operations.map((op) => op.source) : ["functions/index.ts"];
+};
 
 async function main() {
   const only = process.argv.slice(2);
@@ -104,7 +105,7 @@ async function main() {
     const { loadConfigFromFile } = await load(work, "@neon/config-runtime/dist/index.js");
     const ajv = new Ajv({ allErrors: true, strict: false });
     addFormats(ajv);
-    const schema = (name) => ajv.compile(readJson(path.join(registryDir, "schemas", name)));
+    const schema = (name) => ajv.compile(readJson(path.join(repoRoot, "schemas", name)));
     const validRegistry = schema("registry.schema.json");
     const validTemplate = schema("template.schema.json");
 
@@ -119,13 +120,13 @@ async function main() {
       fail(file, id, message);
     };
 
-    const indexFile = path.join(registryDir, "registry.json");
+    const indexFile = path.join(repoRoot, "registry.json");
     const index = readJson(indexFile);
     if (!validRegistry(index)) report(indexFile, "registry.json", ajv.errorsText(validRegistry.errors));
     const listed = new Set(index.templates.map((entry) => path.dirname(entry.path)));
-    for (const dir of fs.readdirSync(registryDir)) {
-      if (fs.existsSync(path.join(registryDir, dir, "template.json")) && !listed.has(dir)) {
-        report(path.join(registryDir, dir, "template.json"), dir, "has a template.json but no entry in registry.json");
+    for (const dir of fs.readdirSync(repoRoot)) {
+      if (fs.existsSync(path.join(repoRoot, dir, "template.json")) && !listed.has(dir)) {
+        report(path.join(repoRoot, dir, "template.json"), dir, "has a template.json but no entry in registry.json");
       }
     }
 
@@ -136,7 +137,7 @@ async function main() {
     console.log(`Checking ${entries.length} templates with neon ${version}.`);
 
     for (const entry of entries) {
-      const templateFile = path.join(registryDir, entry.path);
+      const templateFile = path.join(repoRoot, entry.path);
       const templateDir = path.dirname(templateFile);
       const problems = [];
       if (!fs.existsSync(templateFile)) {
@@ -174,7 +175,7 @@ async function main() {
         const project = fs.mkdtempSync(path.join(work, `${entry.id}-`));
         const scaffold = runCli(
           ["functions", "new", entry.id, "-y", "--no-install", ...(template.operations?.length ? ["--all-operations"] : [])],
-          { cwd: project, env: { ...process.env, NEON_FUNCTION_REGISTRY_DIR: registryDir, NO_COLOR: "1" } },
+          { cwd: project, env: { ...process.env, NEON_FUNCTION_REGISTRY_DIR: repoRoot, NO_COLOR: "1" } },
         );
         if (scaffold.status !== 0) {
           problems.push(`neon functions new failed:\n${(scaffold.stderr || scaffold.stdout).trim()}`);

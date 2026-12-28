@@ -17,29 +17,26 @@ neon functions templates list   # what's available
 neon functions new basic        # scaffold one into the current project
 ```
 
-## Where the CLI reads it from
+## Who reads this repo
 
-Listing works like `neon bootstrap`. neon.com serves the catalog from `main` through a cache that
-refreshes about once an hour:
+This repo is where templates are added and edited. The `registry/` folder in
+[neondatabase/examples](https://github.com/neondatabase/examples/tree/main/registry) is an older
+copy that stays for the readers that still need it:
 
-| URL | File here |
+| Reader | Reads |
 | --- | --- |
-| `https://neon.com/functions/registry/registry.json` | `registry.json` |
-| `https://neon.com/functions/registry/schemas/registry.schema.json` | `schemas/registry.schema.json` |
-| `https://neon.com/functions/registry/schemas/template.schema.json` | `schemas/template.schema.json` |
+| `neon` 9.4.0 and later | this repo first, then the `examples` copy for ids that aren't here |
+| `neon` 8.11.0 to 9.3.2 | the `examples` copy |
+| [neon.com/functions/templates](https://neon.com/functions/templates) | the `examples` copy, until neon.com switches to this repo |
 
-`$schema` in `registry.json` and each `template.json` must point at those neon.com URLs. The
-website serves the schema files from this folder.
+A merge to `main` reaches `neon` 9.4.0 and later in about five minutes, without a CLI release. The
+CLI reads `registry.json` from `raw.githubusercontent.com` and takes the template's files from the
+repo's tarball.
 
-When neon.com is unreachable, the CLI falls back to
-`raw.githubusercontent.com/neondatabase/examples/main/registry/registry.json`.
-
-Installing a template does not fetch modules from neon.com. The CLI downloads the
-`neondatabase/examples` tarball from GitHub (`codeload.github.com`) and extracts only
-`registry/<id>/`, the same way `neon bootstrap` extracts a template subdirectory.
-
-A merge to `main` updates the cached catalog within about an hour, without a CLI release or a
-website deploy. The next `functions new` then sees the new files in the tarball.
+Every `neon` version from 8.11.2 validates `registry.json` and each `template.json` against the
+schemas at `https://neon.com/functions/registry/schemas/`, so `$schema` must point there. neon.com
+serves them from the `examples` copy until it switches. See
+[Changing the schema](CONTRIBUTING.md#changing-the-schema).
 
 ## Categories
 
@@ -78,12 +75,12 @@ label fits: use it in a `template.json` and add a row here.
 
 ## Trying a change
 
-Point the CLI at your checkout. Local mode reads the loose files in this folder and does not
-download the GitHub tarball:
+Point the CLI at your checkout, then run it from another folder:
 
 ```bash
-NEON_FUNCTION_REGISTRY_DIR=./registry neon functions templates list
-NEON_FUNCTION_REGISTRY_DIR=./registry neon functions new <id>
+export NEON_FUNCTION_REGISTRY_DIR=/path/to/registry
+neon functions templates list
+neon functions new <id>
 ```
 
 To add or change a template, see [CONTRIBUTING.md](CONTRIBUTING.md).

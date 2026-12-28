@@ -1,10 +1,10 @@
 # Contributing to the Neon Function Registry
 
-The registry is a folder of templates that `neon functions new` scaffolds from. To contribute, open
-a pull request on `neondatabase/examples` that adds one template folder and one index entry. Neon
-reviews the change, and you do not publish anything yourself. After the PR merges to `main`,
-neon.com picks it up within about an hour (see [README.md](README.md)). The CLI copies merged files
-into people's projects, so only reviewed content should land on `main`.
+This repo holds the templates that `neon functions new` scaffolds from. To contribute, open a pull
+request here that adds one template folder and one index entry. Neon reviews the change, and you do
+not publish anything yourself. After the PR merges to `main`, the CLI lists it in about five minutes
+(see [README.md](README.md#who-reads-this-repo)). The CLI copies merged files into people's
+projects, so only reviewed content should land on `main`.
 
 ## Layout
 
@@ -21,11 +21,10 @@ schemas/
                              # (a Python template: its uv project's files, see below)
 ```
 
-Listing fetches `registry.json` from neon.com, the same way `neon bootstrap` fetches
-`bootstrap.yaml`. Installing downloads the `neondatabase/examples` tarball from GitHub and extracts
-only `registry/<id>/`, including `template.json` and the modules it names. Every path is relative
-and must stay inside the registry. Absolute paths, `..`, backslashes, and symlinks that lead
-outside it are not allowed.
+Listing reads `registry.json` from `main`. Installing downloads this repo's tarball from GitHub and
+takes only `<id>/` from it: `template.json` and the files it names. Every path is relative and must
+stay inside the registry. Absolute paths, `..`, backslashes, and symlinks that lead outside it are
+not allowed.
 
 ## Adding a template
 
@@ -284,11 +283,8 @@ the templates page on neon.com lists the template at the top. It lives in the in
 #### Templates hosted in another repo
 
 A partner can keep the template in its own public GitHub repo while Neon keeps the index entry.
-Such entries go in the index of
-[neondatabase/registry](https://github.com/neondatabase/registry), not in this one. `neon` 9.4.0
-and later ignore an entry here that sets `source`, and older versions would list it and then fail
-to load it, because they read `path` from this folder. Older versions never read
-`neondatabase/registry`, so an entry there is safe for every user.
+Such an entry sets `source` and works in `neon` 9.4.0 and later. Older versions never read this
+repo's index, so they don't list it.
 
 ```json
 {
@@ -322,7 +318,7 @@ every path is relative and must stay inside `dir`.
 
 An entry that fails validation is dropped from the listing without an error, so check that your
 template shows up (see below). Do not add generated archives. The CLI builds what it needs from
-this folder's source files.
+this repo's source files.
 
 ## README components
 
@@ -371,10 +367,10 @@ wrapped markdown instead.
 
 ## Testing locally
 
-Point the CLI at your checkout of this folder with `NEON_FUNCTION_REGISTRY_DIR`:
+Point the CLI at your checkout with `NEON_FUNCTION_REGISTRY_DIR`:
 
 ```bash
-export NEON_FUNCTION_REGISTRY_DIR=/path/to/examples/registry
+export NEON_FUNCTION_REGISTRY_DIR=/path/to/registry
 
 # Your template should be listed. If it isn't, its index entry failed validation.
 neon functions templates list
@@ -387,8 +383,8 @@ The command prints a `neon dev --source …` line for each function it created. 
 and call each route or function once.
 
 The `$schema` field must be the neon.com URL
-(`https://neon.com/functions/registry/schemas/template.schema.json`), which is served from
-`schemas/` in this folder. It gives editor completion; the CLI's parser is what actually decides.
+(`https://neon.com/functions/registry/schemas/template.schema.json`). It gives editor completion;
+the CLI's parser is what actually decides.
 A template that passes the schema but fails the commands above is not ready. The CLI also
 validates `template.json` against the schema neon.com serves, not the one in your checkout, so a
 template that uses a field neon.com does not serve yet fails to load until the schema change is
@@ -405,7 +401,7 @@ node .github/scripts/check-registry.mjs <id>       # one template
 It checks the schemas, the registry entry, and that each `<module>.neon.ts` sits next to a module
 the template ships. Then it runs `neon functions new <id> --all-operations` into an empty project
 and loads the `neon.ts` that writes. `NEON_CLI` sets the CLI command (`npx -y neon@latest` by
-default; 9.14.0 or later).
+default; 9.20.0 or later).
 
 ## Review checklist
 
@@ -426,8 +422,10 @@ default; 9.14.0 or later).
 The format is enforced by the Neon CLI's parser (`REGISTRY_CONTRACT` in
 `packages/cli/src/functions/registry.ts` in
 [neondatabase/neon-pkgs](https://github.com/neondatabase/neon-pkgs)) and the JSON Schemas in
-`schemas/` here, which neon.com serves at `https://neon.com/functions/registry/schemas/`. Keep them
-in agreement.
+`schemas/` here. Keep them in agreement. neon.com serves the schemas at
+`https://neon.com/functions/registry/schemas/`, from the copy in `neondatabase/examples` until it
+switches to this repo, so until then a schema change also needs a PR there. Only add to a schema:
+every `neon` version from 8.11.2 validates against the served copy.
 
 Change the CLI first for fields the parser uses. A field the published CLI does not know about is
 either ignored or makes the template invalid for every user on that version, so do not use a new

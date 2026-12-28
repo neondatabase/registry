@@ -4,17 +4,9 @@ name: Check registry
 # neon.ts it writes. See .github/scripts/check-registry.mjs.
 on:
   pull_request:
-    paths:
-      - "registry/**"
-      - ".github/scripts/check-registry.mjs"
-      - ".github/workflows/check-registry.yml"
   push:
     branches:
       - main
-    paths:
-      - "registry/**"
-      - ".github/scripts/check-registry.mjs"
-      - ".github/workflows/check-registry.yml"
   schedule:
     - cron: "30 7 * * *"
   workflow_dispatch:

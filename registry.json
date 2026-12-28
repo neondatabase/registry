@@ -1,7 +1,7 @@
 {
 	"$schema": "https://neon.com/functions/registry/schemas/registry.schema.json",
 	"name": "neon-functions",
-	"homepage": "https://github.com/neondatabase/examples/tree/main/registry",
+	"homepage": "https://github.com/neondatabase/registry",
 	"templates": [
 		{
 			"id": "basic",
