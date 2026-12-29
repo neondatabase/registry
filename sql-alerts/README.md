@@ -8,7 +8,7 @@ This Neon Function runs SQL on a schedule and posts to Slack when the result cro
 npm install -g neon@latest
 neon login
 neon link
-neon functions new sql-alerts
+neon functions add sqlalerts --template sql-alerts
 ```
 
 The CLI writes `functions/sqlalerts/index.ts`, declares the function in `neon.ts`, and adds `SLACK_WEBHOOK_URL` to `.env.example`.

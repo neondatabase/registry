@@ -16,7 +16,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new x402-paid-api --slug paidapi
+neon functions add paidapi --template x402-paid-api
 ```
 
 The CLI writes `functions/paidapi/index.ts`, declares `paidapi` in `neon.ts`, and adds `X402_EVM_ADDRESS` to `.env.example`.

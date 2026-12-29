@@ -20,7 +20,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new chat-sdk
+neon functions add chatsdk --template chat-sdk
 ```
 
 The CLI asks which routes to include, and `--all-operations` includes `/telegram` too. It writes the modules and a router `index.ts` to `functions/chatsdk/` and declares the function in `neon.ts`.

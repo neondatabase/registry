@@ -8,7 +8,7 @@ This Neon Function takes a contact or waitlist form submission, blocks obvious s
 npm install -g neon@latest
 neon login
 neon link
-neon functions new handle-form-submissions
+neon functions add handleformsubmission --template handle-form-submissions
 ```
 
 The CLI writes `functions/handleformsubmission/index.ts`, declares the function in `neon.ts`, and adds the variables below to `.env.example`.

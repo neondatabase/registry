@@ -10,7 +10,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new basic
+neon functions add basic --template basic
 ```
 
 The CLI writes `functions/basic/index.ts` and declares the function in `neon.ts`.

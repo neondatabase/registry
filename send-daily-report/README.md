@@ -8,14 +8,14 @@ This Neon Function runs a few read-only SQL queries on a schedule. It sends a su
 npm install -g neon@latest
 neon login
 neon link
-neon functions new send-daily-report
+neon functions add senddailyreport --template send-daily-report
 ```
 
 The CLI writes `functions/senddailyreport/index.ts` and declares the function in `neon.ts`. It also adds the environment variables to `.env.example` and installs the template's dependencies.
 
 ## Add the schedule
 
-`neon functions new` copies the schedule from `functions/senddailyreport/index.neon.ts` into `neon.ts`. The function sends the report every day at 08:00 UTC. To change the time, edit `cron` in that file before you deploy.
+`neon functions add` copies the schedule from `functions/senddailyreport/index.neon.ts` into `neon.ts`. The function sends the report every day at 08:00 UTC. To change the time, edit `cron` in that file before you deploy.
 
 The cron has five fields and runs in UTC. Each report covers the 24 hours that end at the scheduled time. The 08:00 report covers 08:00 the day before through 08:00 today.
 

@@ -31,7 +31,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new inngest-workflow --slug inngestworkflow
+neon functions add inngestworkflow --template inngest-workflow
 ```
 
 The CLI writes `functions/inngestworkflow/index.ts`, declares the function in `neon.ts`, and adds the Inngest keys to `.env.example`.

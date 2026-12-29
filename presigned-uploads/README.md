@@ -8,7 +8,7 @@ This Neon Function creates short-lived presigned S3 URLs, so a browser or anothe
 npm install -g neon@latest
 neon login
 neon link
-neon functions new presigned-uploads
+neon functions add presigneduploads --template presigned-uploads
 ```
 
 The CLI writes `functions/presigneduploads/index.ts`, declares the function in `neon.ts`, and installs the template's dependencies.
@@ -19,7 +19,7 @@ Create the bucket the template expects:
 neon config add bucket uploads
 ```
 
-You can also add the `buckets` block to the `neon.ts` that `neon functions new` created:
+You can also add the `buckets` block to the `neon.ts` that `neon functions add` created:
 
 ```ts
 buckets: {

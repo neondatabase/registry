@@ -10,7 +10,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new scrape-web-page
+neon functions add scrapewebpage --template scrape-web-page
 ```
 
 The CLI writes `functions/scrapewebpage/index.ts`, declares the function in `neon.ts`, installs the template's dependencies, and turns on Managed Better Auth.

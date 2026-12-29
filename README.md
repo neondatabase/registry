@@ -8,13 +8,13 @@
 
 # Neon Function Registry
 
-Templates for `neon functions new`. Each folder here is one template: a `template.json` and the
+Templates for `neon functions add`. Each folder here is one template: a `template.json` and the
 function modules it ships. Those files are the source of truth. The repo does not contain generated
 archives.
 
 ```bash
-neon functions templates list   # what's available
-neon functions new basic        # scaffold one into the current project
+neon functions templates list                 # what's available
+neon functions add hello --template basic     # scaffold one as the function hello
 ```
 
 ## Who reads this repo
@@ -80,7 +80,7 @@ Point the CLI at your checkout, then run it from another folder:
 ```bash
 export NEON_FUNCTION_REGISTRY_DIR=/path/to/registry
 neon functions templates list
-neon functions new <id>
+neon functions add <name> --template <id>
 ```
 
 To add or change a template, see [CONTRIBUTING.md](CONTRIBUTING.md).

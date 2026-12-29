@@ -8,7 +8,7 @@ This Neon Function sends transactional email through [AutoSend](https://autosend
 npm install -g neon@latest
 neon login
 neon link
-neon functions new autosend-email
+neon functions add autosendemail --template autosend-email
 ```
 
 The CLI writes `functions/autosendemail/`, declares the function in `neon.ts`, and adds the three environment variables to `.env.example`.

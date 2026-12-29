@@ -14,7 +14,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new websocket-live-poll --slug livepoll
+neon functions add livepoll --template websocket-live-poll
 ```
 
 The CLI writes `functions/livepoll/index.ts`, declares `livepoll` in `neon.ts`, and installs the template's dependencies. `neon link` pulls `DATABASE_URL` into `.env.local`.

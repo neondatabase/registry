@@ -8,7 +8,7 @@ This Neon Function sends transactional email through [Groundmail](https://ground
 npm install -g neon@latest
 neon login
 neon link
-neon functions new groundmail-email
+neon functions add groundmailemail --template groundmail-email
 ```
 
 The CLI writes `functions/groundmailemail/`, declares the function in `neon.ts`, and adds the three environment variables to `.env.example`.

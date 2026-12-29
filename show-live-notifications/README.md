@@ -14,7 +14,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new show-live-notifications
+neon functions add showlivenotification --template show-live-notifications
 ```
 
 The CLI writes `functions/showlivenotification/index.ts`. It turns on Managed Better Auth and Realtime in `neon.ts`, declares the function there, and installs the template's dependencies.

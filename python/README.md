@@ -10,7 +10,7 @@ Install the latest Neon CLI and [uv](https://docs.astral.sh/uv/), then create th
 npm install -g neon@latest
 neon login
 neon link
-neon functions new python
+neon functions add python --template python
 ```
 
 The CLI writes `functions/python/pyproject.toml` and `functions/python/main.py`, locks the project's dependencies with `uv lock`, and declares the function in `neon.ts` with its runtime and app:

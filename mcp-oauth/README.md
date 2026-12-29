@@ -33,7 +33,7 @@ Install the latest Neon CLI, then create the function from the registry in a pro
 npm install -g neon@latest
 neon login
 neon link
-neon functions new mcp-oauth --slug mcpoauth
+neon functions add mcpoauth --template mcp-oauth
 ```
 
 The CLI writes `functions/mcpoauth/index.ts`, declares the function in `neon.ts`, and adds `MCP_RESOURCE` to `.env.example`. It asks before it installs the dependencies, and it prints the `npm install` commands to run when you skip that step or run it outside a terminal.

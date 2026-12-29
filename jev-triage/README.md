@@ -22,7 +22,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new jev-triage
+neon functions add jevtriage --template jev-triage
 ```
 
 The CLI writes `functions/jevtriage/index.ts` and declares the function in `neon.ts`.

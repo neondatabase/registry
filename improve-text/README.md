@@ -10,7 +10,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new improve-text
+neon functions add improvetext --template improve-text
 ```
 
 The CLI writes `functions/improvetext/index.ts` and declares the function in `neon.ts`. It also sets `auth: true` and `aiGateway: true` in `neon.ts`, which turn on Managed Better Auth and AI Gateway. AI Gateway requires prepaid credits and a project in a supported region. See the [AI Gateway quickstart](https://neon.com/docs/ai-gateway/get-started) and [prepaid credits](https://neon.com/docs/ai-gateway/prepaid-credits).

@@ -10,7 +10,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new image-generation --slug imagegeneration
+neon functions add imagegeneration --template image-generation
 ```
 
 The CLI writes `functions/imagegeneration/index.ts` and declares the function in `neon.ts`.

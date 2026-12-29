@@ -24,7 +24,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new workos-sync --slug workossync
+neon functions add workossync --template workos-sync
 ```
 
 The CLI writes `functions/workossync/index.ts`, declares the function in `neon.ts`, and adds the WorkOS variables to `.env.example`.
