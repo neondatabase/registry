@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Checks every Function Registry template the way `neon functions add` reads it.
+// Checks every Function Registry template the way the Neon CLI reads it.
 //
 // For each template in registry.json:
 //   - its folder, `template.json` id, and registry entry agree, and no template folder is unlisted
 //   - `registry.json` and `template.json` match the schemas in schemas/
 //   - every file it names exists, and every `<module>.neon.ts` sits next to a module it ships
-//   - `neon functions add --template <id> --all-operations` scaffolds it into an empty project, which also
+//   - `neon functions new --template <id> --all-operations` scaffolds it into an empty project, which also
 //     reads each `<module>.neon.ts` and validates `template.json` against the schema neon.com
 //     serves
 //   - the `neon.ts` that scaffold writes loads with `@neon/config`
@@ -18,8 +18,8 @@
 //   node .github/scripts/check-registry.mjs basic sentry    # only these
 //
 // Environment:
-//   NEON_CLI   the command that runs the Neon CLI, 10.0.0 or later (the first with
-//              `functions add --template`). Defaults to `npx -y neon@latest`.
+//   NEON_CLI   the command that runs the Neon CLI, 9.20.0 or later (the first that scaffolds
+//              Python templates). Defaults to `npx -y neon@latest`.
 
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -33,7 +33,7 @@ const DEPENDENCIES = [
   "@neon/config@1.20.0",
   "@neon/config-runtime@1.18.2",
 ];
-const MIN_CLI = [10, 0, 0];
+const MIN_CLI = [9, 20, 0];
 
 const repoRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], {
   encoding: "utf8",
@@ -68,7 +68,7 @@ function assertCliVersion() {
     (parts[0] - MIN_CLI[0] || parts[1] - MIN_CLI[1] || parts[2] - MIN_CLI[2]) >= 0;
   if (result.status !== 0 || !newer) {
     throw new Error(
-      `NEON_CLI (${cli.join(" ")}) must run neon ${MIN_CLI.join(".")} or later, which has functions add --template. It printed: ${(result.stdout + result.stderr).trim() || "nothing"}`,
+      `NEON_CLI (${cli.join(" ")}) must run neon ${MIN_CLI.join(".")} or later, which scaffolds Python templates. It printed: ${(result.stdout + result.stderr).trim() || "nothing"}`,
     );
   }
   return version;
@@ -178,11 +178,12 @@ async function main() {
         // Inside the dependency directory, so the generated neon.ts resolves @neon/config.
         const project = fs.mkdtempSync(path.join(work, `${entry.id}-`));
         const scaffold = runCli(
-          ["functions", "add", "--template", entry.id, "-y", "--no-install", ...(template.operations?.length ? ["--all-operations"] : [])],
+          // `new`, not `add`: this form works before and after neon 10.0.0.
+          ["functions", "new", "--template", entry.id, "-y", "--no-install", ...(template.operations?.length ? ["--all-operations"] : [])],
           { cwd: project, env: { ...process.env, NEON_FUNCTION_REGISTRY_DIR: repoRoot, NO_COLOR: "1" } },
         );
         if (scaffold.status !== 0) {
-          problems.push(`neon functions add failed:\n${(scaffold.stderr || scaffold.stdout).trim()}`);
+          problems.push(`neon functions new failed:\n${(scaffold.stderr || scaffold.stdout).trim()}`);
         } else {
           // A scaffolded neon.ts reads each variable from process.env; values are not checked here.
           const unset = (template.environment ?? []).filter((v) => process.env[v.name] === undefined);
