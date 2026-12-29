@@ -1,0 +1,30 @@
+{
+	"id": "file-upload",
+	"title": "File upload",
+	"description": "Private files for each user, in a Neon bucket, with a live list. Each user can upload 20 files a day, of up to 10 MB each.",
+	"plain": "presigned-uploads",
+	"dependencies": [
+		"@aws-sdk/client-s3@3.1194.0",
+		"@aws-sdk/s3-presigned-post@3.1194.0",
+		"@aws-sdk/s3-request-presigner@3.1194.0",
+		"files-sdk@3.2.3"
+	],
+	"buckets": ["files"],
+	"files": [
+		"server/db/files.ts",
+		"server/files.ts",
+		"server/storage.ts",
+		"shared/files.ts",
+		"web/collections/files.ts",
+		"web/components/files.tsx",
+		"verify/files.test.ts"
+	],
+	"steps": [
+		"server/db/schema.ts: add export * from \"./files\";",
+		"shared/api.ts: import { files } from \"./files\"; and pass files to .add(...), next to the other groups",
+		"functions/api.ts: import { fileHandlers } from \"@/server/files\"; import { Storage } from \"@/server/storage\"; and add fileHandlers to the first Layer.mergeAll(...) and Storage.layer to the second",
+		"web/lib/session.ts: import { createFiles } from \"@/web/collections/files\"; add files: await createFiles(realtime, client, reconnect) to what open() returns; and add await next.files.preload(); after await next.tasks.preload(); in replace()",
+		"web/routes/home.tsx: import { Files } from \"@/web/components/files\"; add files to the props of Home, and render <Files files={files} />"
+	],
+	"scripts": [["db:generate", "--name", "files"], ["setup"], ["dev"], ["deploy"]]
+}

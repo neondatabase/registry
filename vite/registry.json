@@ -1,0 +1,29 @@
+{
+	"$schema": "https://neon.com/functions/registry/schemas/registry.schema.json",
+	"templates": [
+		{
+			"id": "basic",
+			"provider": "Neon",
+			"title": "Basic function",
+			"description": "A Neon Function that greets the signed-in user.",
+			"path": "basic/template.json",
+			"categories": ["first-party"]
+		},
+		{
+			"id": "send-daily-report",
+			"provider": "Neon",
+			"title": "Send a daily report to Slack or email",
+			"description": "On a schedule, count the sign-ups of the last 24 hours and all users, and send the numbers to Slack or by email with Resend.",
+			"path": "send-daily-report/template.json",
+			"categories": ["first-party"]
+		},
+		{
+			"id": "file-upload",
+			"provider": "Neon",
+			"title": "File upload",
+			"description": "Private files for each user, in a Neon bucket, with a live list. Each user can upload 20 files a day, of up to 10 MB each.",
+			"path": "file-upload/feature.json",
+			"categories": ["first-party"]
+		}
+	]
+}

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://neon.com/functions/registry/schemas/template.schema.json",
+	"id": "basic",
+	"provider": "Neon",
+	"title": "Basic function",
+	"description": "A Neon Function that greets the signed-in user.",
+	"categories": ["api"],
+	"layout": "router",
+	"dependencies": [],
+	"environment": [
+		{
+			"name": "APP_ORIGIN",
+			"description": "The address of the frontend, such as https://example.com. Only its pages can call the function."
+		}
+	]
+}
