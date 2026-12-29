@@ -8,7 +8,7 @@ This Neon Function sends transactional email through the [Resend](https://resend
 npm install -g neon@latest
 neon login
 neon link
-neon functions new resend-email
+neon functions add resendemail --template resend-email
 ```
 
 The CLI writes `functions/resendemail/index.ts`, declares the function in `neon.ts`, and adds the three environment variables to `.env.example`.

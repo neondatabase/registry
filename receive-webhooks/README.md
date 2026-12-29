@@ -10,7 +10,7 @@ The template uses GitHub's signature format by default. Other senders sign their
 npm install -g neon@latest
 neon login
 neon link
-neon functions new receive-webhooks
+neon functions add receivewebhooks --template receive-webhooks
 ```
 
 The CLI writes `functions/receivewebhooks/index.ts`, declares the function in `neon.ts`, and adds `WEBHOOK_SECRET` and `WEBHOOK_REPLAY_TOKEN` to `.env.example`.

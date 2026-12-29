@@ -16,7 +16,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new openapi-postgres --slug bookmarks
+neon functions add bookmarks --template openapi-postgres
 ```
 
 The CLI writes `functions/bookmarks/index.ts`, declares `bookmarks` in `neon.ts`, and installs the template's dependencies.

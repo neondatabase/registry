@@ -12,7 +12,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new upload-user-avatar
+neon functions add uploaduseravatar --template upload-user-avatar
 ```
 
 The CLI writes `functions/uploaduseravatar/index.ts` and installs the template's dependencies. It also adds the function, the `avatars` bucket, and the `crop-avatars` trigger to `neon.ts`, and sets `auth: true` to turn on Managed Better Auth.

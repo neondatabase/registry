@@ -13,7 +13,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new authenticated-api --slug authapi
+neon functions add authapi --template authenticated-api
 ```
 
 The CLI writes `functions/authapi/index.ts`, declares `authapi` in `neon.ts`, and installs its dependencies.

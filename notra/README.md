@@ -24,7 +24,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new notra
+neon functions add notra --template notra
 ```
 
 The CLI asks which routes to include, and `--all-operations` includes every route. It writes the modules and a router `index.ts` to `functions/notra/`, declares the function in `neon.ts`, and adds the two environment variables to `.env.example`.

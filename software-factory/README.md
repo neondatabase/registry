@@ -30,7 +30,7 @@ Link a Neon project in a region that has Functions and AI Gateway (`aws-us-east-
 npm install -g neon@latest
 neon login
 neon link
-neon functions new software-factory
+neon functions add softwarefactory --template software-factory
 ```
 
 The CLI writes `functions/softwarefactory/index.ts` and declares the function in `neon.ts`. The template's `functions/index.neon.ts` asks for AI Gateway and the `tick` trigger, and a CLI that reads it adds both to `neon.ts`. With an older CLI, add them yourself:

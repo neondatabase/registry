@@ -16,7 +16,7 @@ neon login
 neon link
 neon realtime enable
 neon env pull --service postgres --service realtime
-neon functions new durable-streams --slug durablestreams
+neon functions add durablestreams --template durable-streams
 ```
 
 The CLI writes `functions/durablestreams/index.ts`, installs the pinned dependencies, and declares the function in `neon.ts`. Check the maintenance trigger in the next step: some CLI releases do not scaffold template triggers, and an existing trigger with the same name is left unchanged.

@@ -13,7 +13,7 @@ This Neon Function sends email through [AI Inbx](https://aiinbx.com/).
 ## Setup
 
 ```bash
-neon functions new aiinbx
+neon functions add aiinbx --template aiinbx
 ```
 
 In the [AI Inbx console](https://aiinbx.com/app), pick a plan on the **Billing** page under **Settings**, and create an API key with the `sending` scope.

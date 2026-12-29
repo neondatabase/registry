@@ -8,7 +8,7 @@ This Neon Function sends transactional email through [Tinysend](https://tinysend
 npm install -g neon@latest
 neon login
 neon link
-neon functions new tinysend-email
+neon functions add tinysendemail --template tinysend-email
 ```
 
 The CLI writes `functions/tinysendemail/`, declares the function in `neon.ts`, and adds the three environment variables to `.env.example`.

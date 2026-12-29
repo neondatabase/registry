@@ -1,6 +1,6 @@
 # Contributing to the Neon Function Registry
 
-This repo holds the templates that `neon functions new` scaffolds from. To contribute, open a pull
+This repo holds the templates that `neon functions add` scaffolds from. To contribute, open a pull
 request here that adds one template folder and one index entry. Neon reviews the change, and you do
 not publish anything yourself. After the PR merges to `main`, the CLI lists it in about five minutes
 (see [README.md](README.md#who-reads-this-repo)). The CLI copies merged files into people's
@@ -191,7 +191,7 @@ export default defineConfig({
 });
 ```
 
-`neon functions new` merges the file into the project's `neon.ts` for each operation the user
+`neon functions add` merges the file into the project's `neon.ts` for each operation the user
 selects:
 
 - It turns on every service the file sets to `true` (`auth`, `dataApi`, `aiGateway`,
@@ -376,7 +376,7 @@ export NEON_FUNCTION_REGISTRY_DIR=/path/to/registry
 neon functions templates list
 
 # Loads template.json and every module it references, then scaffolds into a scratch directory.
-neon functions new <id> -y --dir /tmp/<id> --no-add-to-config --no-install
+neon functions add --template <id> -y --dir /tmp/<id> --no-add-to-config --no-install
 ```
 
 The command prints a `neon dev --source …` line for each function it created. Run those commands
@@ -399,7 +399,7 @@ node .github/scripts/check-registry.mjs <id>       # one template
 ```
 
 It checks the schemas, the registry entry, and that each `<module>.neon.ts` sits next to a module
-the template ships. Then it runs `neon functions new <id> --all-operations` into an empty project
+the template ships. Then it runs `neon functions new --template <id> --all-operations` in an empty project
 and loads the `neon.ts` that writes. It skips an entry that sets `source`. `NEON_CLI` sets the CLI
 command (`npx -y neon@latest` by default; 9.20.0 or later).
 

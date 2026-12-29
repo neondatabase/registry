@@ -10,7 +10,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new google-adk --slug factcheck
+neon functions add factcheck --template google-adk
 ```
 
 The CLI writes `functions/factcheck/index.ts`, declares the function in `neon.ts`, and adds `FACT_CHECK_FUNCTION_TOKEN` to `.env.example`.

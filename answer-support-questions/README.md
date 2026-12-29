@@ -12,10 +12,10 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new answer-support-questions --slug supportanswers
+neon functions add supportanswers --template answer-support-questions
 ```
 
-The CLI writes `functions/supportanswers/index.ts`, declares the function in `neon.ts`, and installs the template's dependencies. The `--slug` flag sets the function's name, which can be at most 20 letters and digits.
+The CLI writes `functions/supportanswers/index.ts`, declares the function in `neon.ts`, and installs the template's dependencies. The first argument is the function's name, which can be at most 20 lowercase letters and digits.
 
 In `neon.ts`, the scaffold also turns on Managed Better Auth and AI Gateway and declares the `support-docs` bucket for Markdown files.
 

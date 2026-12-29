@@ -8,14 +8,14 @@ This Neon Function lets a signed-in user download their own rows as CSV. It chec
 npm install -g neon@latest
 neon login
 neon link
-neon functions new export-csv
+neon functions add exportcsv --template export-csv
 ```
 
 The CLI writes `functions/exportcsv/index.ts` and declares the function in `neon.ts`. It also installs the template's dependencies.
 
 ## Turn on Auth and add the bucket
 
-`neon functions new` copies `auth: true` and the `exports` bucket from `functions/exportcsv/index.neon.ts` into `neon.ts`. `neon deploy` creates both.
+`neon functions add` copies `auth: true` and the `exports` bucket from `functions/exportcsv/index.neon.ts` into `neon.ts`. `neon deploy` creates both.
 
 Once Auth is on, Neon injects `NEON_AUTH_BASE_URL` and `NEON_AUTH_JWKS_URL` into the function. The function reads them to check tokens, so you don't set them yourself.
 

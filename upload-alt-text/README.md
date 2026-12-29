@@ -10,7 +10,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new upload-alt-text
+neon functions add uploadalttext --template upload-alt-text
 ```
 
 The CLI writes `functions/uploadalttext/index.ts`, declares the function in `neon.ts`, and installs the template's dependencies.
@@ -22,7 +22,7 @@ neon config add ai-gateway
 neon config add bucket uploads
 ```
 
-Then add the trigger to the `neon.ts` that `neon functions new` created:
+Then add the trigger to the `neon.ts` that `neon functions add` created:
 
 ```ts
 triggers: {

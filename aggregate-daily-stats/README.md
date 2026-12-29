@@ -8,14 +8,14 @@ This Neon Function runs on a schedule and rolls up each UTC day's orders into a 
 npm install -g neon@latest
 neon login
 neon link
-neon functions new aggregate-daily-stats
+neon functions add aggregatedailystats --template aggregate-daily-stats
 ```
 
 The CLI writes `functions/aggregatedailystats/index.ts` and declares the function in `neon.ts`. It also adds `STATS_FUNCTION_TOKEN` to `.env.example` and installs the template's dependencies.
 
 ## Add the schedule
 
-`neon functions new` copies the schedule from `functions/aggregatedailystats/index.neon.ts` into `neon.ts`. The schedule runs at 00:10 UTC, after the previous day has ended. To change the time, edit `cron` in that file before you deploy.
+`neon functions add` copies the schedule from `functions/aggregatedailystats/index.neon.ts` into `neon.ts`. The schedule runs at 00:10 UTC, after the previous day has ended. To change the time, edit `cron` in that file before you deploy.
 
 The cron has five fields and runs in UTC. Each run recomputes the previous UTC day from scratch, so a second run for the same day doesn't count an order twice. The schedule rolls up only yesterday. If an order arrives after its day was rolled up, `daily_stats` doesn't include it until you roll up that day again with `POST /rollup` and its `date`. To pick up late orders on every run, use the last prompt in [Ways to adapt it](#ways-to-adapt-it).
 

@@ -10,7 +10,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new make-thumbnails
+neon functions add makethumbnails --template make-thumbnails
 ```
 
 The CLI writes `functions/makethumbnails/index.ts` and installs the template's dependencies. It also adds the function, the `images` bucket, and the `make-thumbnails` trigger to `neon.ts`.

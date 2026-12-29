@@ -25,7 +25,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new mcp-postgres --slug mcppostgres
+neon functions add mcppostgres --template mcp-postgres
 ```
 
 The CLI writes `functions/mcppostgres/index.ts`, declares the function in `neon.ts`, and adds `MCP_API_KEY` to `.env.example`.

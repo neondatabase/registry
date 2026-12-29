@@ -10,7 +10,7 @@ The default is 10 requests per key per 60-second window. Both values are constan
 npm install -g neon@latest
 neon login
 neon link
-neon functions new rate-limit-postgres
+neon functions add ratelimitpostgres --template rate-limit-postgres
 ```
 
 The CLI writes `functions/ratelimitpostgres/index.ts` and declares the function in `neon.ts`.

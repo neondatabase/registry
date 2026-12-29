@@ -31,7 +31,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new upstash-workflow --slug upstashworkflow
+neon functions add upstashworkflow --template upstash-workflow
 ```
 
 The CLI writes `functions/upstashworkflow/index.ts`, declares the function in `neon.ts`, and adds the QStash keys to `.env.example`.

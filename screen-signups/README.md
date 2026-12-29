@@ -8,7 +8,7 @@ This Neon Function decides whether each new Managed Better Auth sign-up goes thr
 npm install -g neon@latest
 neon login
 neon link
-neon functions new screen-signups
+neon functions add screensignups --template screen-signups
 ```
 
 The CLI writes `functions/screensignups/index.ts` and declares the function in `neon.ts`. It also sets `auth: true` in `neon.ts`. The deploy below turns Managed Better Auth on for the branch, and Neon then sets `NEON_AUTH_JWKS_URL`. The function uses that URL to check each webhook's signature.

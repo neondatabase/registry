@@ -16,7 +16,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new show-job-progress
+neon functions add showjobprogress --template show-job-progress
 ```
 
 The CLI writes `functions/showjobprogress/index.ts`, turns on Realtime in `neon.ts`, declares the function there, and installs the template's dependencies.

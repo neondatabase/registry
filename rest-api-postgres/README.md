@@ -14,7 +14,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new rest-api-postgres --slug todos
+neon functions add todos --template rest-api-postgres
 ```
 
 The CLI writes `functions/todos/index.ts`, declares `todos` in `neon.ts`, and installs the template's dependencies.
@@ -74,7 +74,7 @@ neon deploy
 neon functions get todos
 ```
 
-`neon functions new` declares the function in `neon.ts`. `neon deploy` is an alias for `neon config apply` and deploys everything declared there. If you scaffolded with `--no-add-to-config`, deploy the function directly instead:
+`neon functions add` declares the function in `neon.ts`. `neon deploy` is an alias for `neon config apply` and deploys everything declared there. If you scaffolded with `--no-add-to-config`, deploy the function directly instead:
 
 ```bash
 neon functions deploy todos --src functions/todos

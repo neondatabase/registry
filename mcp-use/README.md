@@ -25,7 +25,7 @@ Use a Neon project in a region that supports Functions. Run these commands in yo
 npm install -g neon@latest
 neon login
 neon link
-neon functions new mcp-use --slug mcpuse -y
+neon functions add mcpuse --template mcp-use -y
 ```
 
 The CLI copies `functions/mcpuse/index.ts`, installs the pinned dependencies, and declares the function in `neon.ts`. It also adds the custom variable to `.env.example`. Neon injects `DATABASE_URL` from the linked branch.

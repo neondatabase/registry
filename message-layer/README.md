@@ -16,7 +16,7 @@ neon login
 neon link
 neon realtime enable
 neon env pull --service postgres --service realtime
-neon functions new message-layer --slug messagelayer
+neon functions add messagelayer --template message-layer
 ```
 
 The CLI writes `functions/messagelayer/index.ts`, installs the pinned dependencies, and declares the function in `neon.ts`. Check the maintenance trigger in the next step: some CLI releases do not scaffold template triggers, and an existing trigger with the same name is left unchanged.

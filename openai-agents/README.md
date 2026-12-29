@@ -18,7 +18,7 @@ This template is an [OpenAI Agents SDK](https://openai.github.io/openai-agents-j
 npm install -g neon@latest
 neon login
 neon link
-neon functions new openai-agents
+neon functions add openaiagents --template openai-agents
 ```
 
 The CLI asks which routes to include, and `--all-operations` includes `/extract` too. It writes the modules and a router `index.ts` under `functions/openaiagents/` and declares the function in `neon.ts`.

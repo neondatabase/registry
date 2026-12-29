@@ -8,7 +8,7 @@ This Neon Function sends [Managed Better Auth](https://neon.com/docs/auth/overvi
 npm install -g neon@latest
 neon login
 neon link
-neon functions new loops-email --all-operations
+neon functions add loopsemail --template loops-email --all-operations
 neon config add auth
 ```
 

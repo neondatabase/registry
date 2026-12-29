@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Checks every Function Registry template the way `neon functions new` reads it.
+// Checks every Function Registry template the way the Neon CLI reads it.
 //
 // For each template in registry.json:
 //   - its folder, `template.json` id, and registry entry agree, and no template folder is unlisted
 //   - `registry.json` and `template.json` match the schemas in schemas/
 //   - every file it names exists, and every `<module>.neon.ts` sits next to a module it ships
-//   - `neon functions new <id> --all-operations` scaffolds it into an empty project, which also
+//   - `neon functions new --template <id> --all-operations` scaffolds it into an empty project, which also
 //     reads each `<module>.neon.ts` and validates `template.json` against the schema neon.com
 //     serves
 //   - the `neon.ts` that scaffold writes loads with `@neon/config`
@@ -178,7 +178,8 @@ async function main() {
         // Inside the dependency directory, so the generated neon.ts resolves @neon/config.
         const project = fs.mkdtempSync(path.join(work, `${entry.id}-`));
         const scaffold = runCli(
-          ["functions", "new", entry.id, "-y", "--no-install", ...(template.operations?.length ? ["--all-operations"] : [])],
+          // `new`, not `add`: this form works before and after neon 10.0.0.
+          ["functions", "new", "--template", entry.id, "-y", "--no-install", ...(template.operations?.length ? ["--all-operations"] : [])],
           { cwd: project, env: { ...process.env, NEON_FUNCTION_REGISTRY_DIR: repoRoot, NO_COLOR: "1" } },
         );
         if (scaffold.status !== 0) {

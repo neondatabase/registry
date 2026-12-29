@@ -8,14 +8,14 @@ This Neon Function runs on a schedule and deletes rows older than a retention pe
 npm install -g neon@latest
 neon login
 neon link
-neon functions new delete-old-data
+neon functions add deleteolddata --template delete-old-data
 ```
 
 The CLI writes `functions/deleteolddata/index.ts` and declares the function in `neon.ts`. It also adds the environment variables to `.env.example` and installs the template's dependencies.
 
 ## Add the schedule and the bucket
 
-`neon functions new` copies the schedule and the `archives` bucket from `functions/deleteolddata/index.neon.ts` into `neon.ts`. The schedule purges every night at 03:00 UTC. To change the time, edit `cron` in that file before you deploy.
+`neon functions add` copies the schedule and the `archives` bucket from `functions/deleteolddata/index.neon.ts` into `neon.ts`. The schedule purges every night at 03:00 UTC. To change the time, edit `cron` in that file before you deploy.
 
 The cron has five fields and runs in UTC. Each run deletes at most 100,000 rows per table, and the next run continues with the rest.
 

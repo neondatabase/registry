@@ -8,7 +8,7 @@ This Neon Function sends each new user a welcome email. It listens for Managed B
 npm install -g neon@latest
 neon login
 neon link
-neon functions new send-welcome-email
+neon functions add sendwelcomeemail --template send-welcome-email
 ```
 
 The CLI writes `functions/sendwelcomeemail/index.ts` and declares the function in `neon.ts`. It also sets `auth: true` in `neon.ts` and adds `RESEND_API_KEY` and `WELCOME_EMAIL_FROM` to `.env.example`. The deploy below turns Managed Better Auth on for the branch, and Neon then sets `NEON_AUTH_JWKS_URL`. The function uses that URL to check each webhook's signature.

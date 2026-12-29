@@ -10,7 +10,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new resize-images
+neon functions add resizeimages --template resize-images
 ```
 
 The CLI writes `functions/resizeimages/index.ts`, adds the function and the `images` bucket to `neon.ts`, lists `RESIZE_FUNCTION_TOKEN` in `.env.example`, and installs the template's dependencies. You set the token in `.env.local` in the next section, before you deploy.

@@ -13,7 +13,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new pgvector-memory --slug pgvectormemory
+neon functions add pgvectormemory --template pgvector-memory
 ```
 
 The CLI writes `functions/pgvectormemory/index.ts` and declares `pgvectormemory` in `neon.ts`.

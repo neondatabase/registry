@@ -18,7 +18,7 @@ npm i -g neon@latest
 neon login
 neon link
 
-neon functions new telegram-bot
+neon functions add telegrambot --template telegram-bot
 ```
 
 Add both values to `.env.local` without replacing the Neon values already there:

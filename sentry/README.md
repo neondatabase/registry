@@ -14,7 +14,7 @@ The API is a [Hono](https://hono.dev) app with an in-memory todo store.
 npm install -g neon@latest
 neon login
 neon link
-neon functions new sentry
+neon functions add sentry --template sentry
 ```
 
 The CLI writes `functions/sentry/index.ts`, declares `sentry` in `neon.ts`, and installs `@sentry/node` and `hono`. The template has no `operations`, so the CLI copies its single module as `index.ts`. The module initializes Sentry once, when it loads.

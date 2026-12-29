@@ -12,7 +12,7 @@ Install the latest Neon CLI, then create the function from the registry:
 npm install -g neon@latest
 neon login
 neon link
-neon functions new image-analysis --slug imageanalysis
+neon functions add imageanalysis --template image-analysis
 ```
 
 The CLI writes `functions/imageanalysis/index.ts` and declares the function in `neon.ts`.

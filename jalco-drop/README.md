@@ -8,12 +8,12 @@
 npm install -g neon@latest
 neon login
 neon link
-neon functions new jalco-drop
+neon functions add jalcodrop --template jalco-drop
 ```
 
 The CLI writes `functions/jalcodrop/index.ts`, declares the function in `neon.ts`, and installs `jalco-drop`. You own that file. It configures the app, adds a `/health` route, and adds a file format for `.log` files. See [Make it yours](#make-it-yours).
 
-Add the bucket and the hourly trigger that deletes expired drops to the `neon.ts` that `neon functions new` created:
+Add the bucket and the hourly trigger that deletes expired drops to the `neon.ts` that `neon functions add` created:
 
 ```ts
 buckets: {

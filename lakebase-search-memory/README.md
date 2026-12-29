@@ -16,7 +16,7 @@ Lakebase Search requires Postgres 16 or later. Install the latest Neon CLI, then
 npm install -g neon@latest
 neon login
 neon link
-neon functions new lakebase-search-memory --slug searchmemory
+neon functions add searchmemory --template lakebase-search-memory
 ```
 
 The CLI writes `functions/searchmemory/index.ts` and declares `searchmemory` in `neon.ts`.
