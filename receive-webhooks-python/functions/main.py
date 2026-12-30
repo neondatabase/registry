@@ -10,7 +10,6 @@ from typing import Literal
 
 from fastapi import BackgroundTasks, FastAPI, Request
 from fastapi.responses import JSONResponse
-from psycopg import AsyncConnection
 from psycopg.rows import dict_row
 from psycopg_pool import AsyncConnectionPool
 from starlette.exceptions import HTTPException
@@ -130,19 +129,26 @@ async def handle_event(event_type: str | None, payload: object) -> None:
 Outcome = Literal["processed", "in_progress", "not_found"]
 
 
-async def process_event(delivery_id: str) -> Outcome:
+async def process_event(delivery_id: str, again: bool = False) -> Outcome:
+    """Claim and process one stored event. A processed event runs a second time only with again."""
     async with pool.connection() as conn:
         cur = await conn.execute(
             """UPDATE webhook_events
                SET locked_until = now() + %s::interval, attempts = attempts + 1
                WHERE delivery_id = %s AND (locked_until IS NULL OR locked_until < now())
+                 AND (%s OR processed_at IS NULL)
                RETURNING event_type, payload""",
-            (PROCESSING_LEASE, delivery_id),
+            (PROCESSING_LEASE, delivery_id, again),
         )
         row = await cur.fetchone()
         if row is None:
-            cur = await conn.execute("SELECT 1 FROM webhook_events WHERE delivery_id = %s", (delivery_id,))
-            return "in_progress" if await cur.fetchone() else "not_found"
+            cur = await conn.execute(
+                "SELECT locked_until > now() AS locked FROM webhook_events WHERE delivery_id = %s", (delivery_id,)
+            )
+            stored = await cur.fetchone()
+            if stored is None:
+                return "not_found"
+            return "in_progress" if stored["locked"] else "processed"
 
     try:
         await handle_event(row["event_type"], row["payload"])
@@ -269,7 +275,7 @@ async def replay(request: Request):
     results = []
     for delivery_id in delivery_ids:
         try:
-            results.append({"deliveryId": delivery_id, "status": await process_event(delivery_id)})
+            results.append({"deliveryId": delivery_id, "status": await process_event(delivery_id, again=by_id)})
         except Exception as exc:
             results.append({"deliveryId": delivery_id, "status": "failed", "error": str(exc)})
     return {"replayed": len(results), "results": results}

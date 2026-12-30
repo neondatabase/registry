@@ -119,7 +119,8 @@ async def fact_check(runner: InMemoryRunner, claim: str) -> dict[str, Any]:
 
 
 def failure_response(exc: Exception) -> JSONResponse:
-    status = getattr(exc, "status", None) or getattr(exc, "code", None)
+    # google-genai errors have the HTTP status in code; their status is a name such as RESOURCE_EXHAUSTED.
+    status = exc.status if isinstance(exc, UpstreamError) else getattr(exc, "code", None)
     if status == 429:
         return JSONResponse({"error": "AI Gateway rate limit or credit limit reached"}, status_code=429)
     if status in (401, 403):

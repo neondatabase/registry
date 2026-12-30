@@ -22,7 +22,7 @@ from starlette.exceptions import HTTPException
 # Every query filters on it, so a user only ever reads their own rows.
 TABLE = "orders"
 USER_COLUMN = "user_id"
-# KEY_COLUMN orders the pages and must be an integer column such as bigserial.
+# KEY_COLUMN orders the pages and must be a unique integer column such as bigserial.
 KEY_COLUMN = "id"
 COLUMNS = ["id", "created_at", "status", "total_cents"]
 
@@ -92,6 +92,8 @@ def s3():
     if _s3 is None:
         _s3 = boto3.client(
             "s3",
+            # boto3 reads AWS_DEFAULT_REGION, not AWS_REGION.
+            region_name=os.environ.get("AWS_REGION"),
             config=Config(
                 # Presigned links must use SigV4; boto3 defaults to SigV2 for them.
                 signature_version="s3v4",
@@ -159,7 +161,7 @@ def ident(name: str) -> sql.Identifier:
 
 async def build_csv(conn: AsyncConnection, user_id: str, total: int) -> str:
     query = sql.SQL(
-        """SELECT {columns} FROM {table}
+        """SELECT {columns}, {key} AS page_key FROM {table}
            WHERE {user} = %s AND (%s::bigint IS NULL OR {key} > %s::bigint)
            ORDER BY {key}
            LIMIT %s"""
@@ -179,7 +181,7 @@ async def build_csv(conn: AsyncConnection, user_id: str, total: int) -> str:
             break
         parts.extend(",".join(csv_cell(row[c]) for c in COLUMNS) + "\n" for row in page)
         fetched += len(page)
-        after_key = page[-1][KEY_COLUMN]
+        after_key = page[-1]["page_key"]
     return "".join(parts)
 
 

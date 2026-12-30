@@ -70,7 +70,7 @@ done
 
 A request with a wrong signature gets `401`, and the function doesn't store it.
 
-Point the sender at the function URL with `webhook` added. That URL already ends in `/`, so the result looks like `https://br-example-123456-webhooks.compute.c-1.us-east-2.aws.neon.tech/webhook`. Most senders let you choose which events to send, and they send a test delivery when you save the endpoint.
+Point the sender at the `/webhook` path of the function URL. It looks like `https://br-example-123456-webhooks.compute.c-1.us-east-2.aws.neon.tech/webhook`. Most senders let you choose which events to send, and they send a test delivery when you save the endpoint.
 
 ## Routes
 

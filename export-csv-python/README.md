@@ -40,7 +40,7 @@ create table orders (
 );
 ```
 
-If your table differs, change `TABLE`, `USER_COLUMN`, `KEY_COLUMN`, and `COLUMNS` at the top of `functions/exportcsv/main.py`. `KEY_COLUMN` must be an integer column, because the function reads the table in pages ordered by it.
+If your table differs, change `TABLE`, `USER_COLUMN`, `KEY_COLUMN`, and `COLUMNS` at the top of `functions/exportcsv/main.py`. `KEY_COLUMN` must be a unique integer column, because the function reads the table in pages ordered by it.
 
 Deploy the function, the bucket, and Auth:
 

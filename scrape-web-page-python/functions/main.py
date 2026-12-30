@@ -16,6 +16,7 @@ from aiohttp.abc import AbstractResolver, ResolveResult
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from lxml import html as lxml_html
+from lxml.etree import ParserError
 from markdownify import markdownify
 from psycopg.rows import dict_row
 from psycopg_pool import AsyncConnectionPool
@@ -161,6 +162,8 @@ async def lifespan(app: FastAPI):
     await pool.open()
     http = aiohttp.ClientSession(
         connector=aiohttp.TCPConnector(resolver=PublicOnlyResolver()),
+        # All callers share this session, so don't keep cookies from the sites it fetches.
+        cookie_jar=aiohttp.DummyCookieJar(),
         headers={"user-agent": USER_AGENT, "accept": "text/html,application/xhtml+xml"},
     )
     yield
@@ -255,8 +258,12 @@ def meta(doc, *names: str) -> str | None:
 
 
 def extract_article(body: bytes, content_type: str, final_url: str) -> dict[str, Any]:
-    text = decode(body, content_type)
-    page = lxml_html.document_fromstring(text)
+    # lxml rejects decoded text that still has an XML encoding declaration.
+    text = re.sub(r"^\s*<\?xml[^>]*\?>", "", decode(body, content_type).lstrip("\ufeff"))
+    try:
+        page = lxml_html.document_fromstring(text)
+    except ParserError:
+        raise ScrapeError("No readable article found on the page", 422) from None
     readable = Document(text, url=final_url)
     article = readable.summary(html_partial=True)
     article_text = lxml_html.fragment_fromstring(article, create_parent="div").text_content().strip()
@@ -455,7 +462,8 @@ async def scrape(request: Request):
 
     deadline = asyncio.get_running_loop().time() + FETCH_TIMEOUT_SECONDS
     try:
-        raw, content_type, final_url = await fetch_page(target, deadline)
+        async with asyncio.timeout_at(deadline):
+            raw, content_type, final_url = await fetch_page(target, deadline)
     except TimeoutError:
         return error("The page took longer than 10 seconds to load", 502)
     # Parsing is CPU work, so it runs in a thread to keep other requests moving.

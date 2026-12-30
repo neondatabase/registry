@@ -72,7 +72,7 @@ def error(message: str, status: int) -> JSONResponse:
 
 def parse_id(raw: str) -> int | None:
     """Parse a route id as a positive serial value, or return None."""
-    if not re.fullmatch(r"\d+", raw):
+    if not re.fullmatch(r"\d{1,10}", raw):
         return None
     value = int(raw)
     return value if 1 <= value <= MAX_ID else None
