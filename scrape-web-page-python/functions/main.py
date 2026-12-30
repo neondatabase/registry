@@ -401,7 +401,10 @@ async def read_body(request: Request) -> dict[str, Any] | JSONResponse:
         return error("url must be a non-empty string", 400)
     if len(url) > MAX_URL_CHARS:
         return error(f"url must be at most {MAX_URL_CHARS} characters", 400)
-    parts = urlsplit(url.strip())
+    try:
+        parts = urlsplit(url.strip())
+    except ValueError:
+        return error("url is not a valid URL", 400)
     if not parts.scheme or not parts.netloc:
         return error("url is not a valid URL", 400)
     if "save" in body and not isinstance(body["save"], bool):
