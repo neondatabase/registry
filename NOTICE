@@ -130,6 +130,10 @@ Package: loops
 Project URL: https://github.com/loops-so/loops-js
 Copyright: Copyright (c) 2024 Loops
 
+Package: llhttp (included in aiohttp)
+Project URL: https://github.com/nodejs/llhttp
+Copyright: Copyright © 2018 Fedor Indutny
+
 Package: message-layer
 Project URL: https://github.com/neon-solutions/message-layer
 Copyright: Copyright (c) 2026 agent-tooling
@@ -290,6 +294,10 @@ GNU Lesser General Public License v3.0
 
 Some templates in this Software use the following open source projects, licensed under the LGPL-3.0 license (https://www.gnu.org/licenses/lgpl-3.0.html). Their code is not part of this Software. It is installed from PyPI when a template is used.
 
-Package: psycopg, psycopg-binary, psycopg-pool (Python)
+Package: psycopg, psycopg-binary (Python)
 Project URL: https://github.com/psycopg/psycopg
 Copyright: Copyright (C) 2020 The Psycopg Team
+
+Package: psycopg-pool (Python)
+Project URL: https://github.com/psycopg/psycopg
+Copyright: Copyright (C) 2021 The Psycopg Team
