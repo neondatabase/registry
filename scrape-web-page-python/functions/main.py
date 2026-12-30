@@ -263,7 +263,9 @@ def extract_article(body: bytes, content_type: str, final_url: str) -> dict[str,
     try:
         page = lxml_html.document_fromstring(text)
     except ParserError:
-        raise ScrapeError("No readable article found on the page", 422) from None
+        page = None
+    if page is None or page.find("body") is None:
+        raise ScrapeError("No readable article found on the page", 422)
     readable = Document(text, url=final_url)
     article = readable.summary(html_partial=True)
     article_text = lxml_html.fragment_fromstring(article, create_parent="div").text_content().strip()

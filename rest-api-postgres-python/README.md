@@ -31,6 +31,8 @@ The app is `main:app`, the default entrypoint, so `neon.ts` doesn't list it. Add
 
 `neon link` pulls `DATABASE_URL` into `.env.local`. You can also find the connection string in the [Neon Console](https://console.neon.tech).
 
+Function URLs are public, and this template has no authentication, so anyone with the URL can read, change, and delete todos. Add a token check before you store real data.
+
 ## Deploy
 
 ```bash
@@ -38,7 +40,7 @@ neon deploy
 neon functions get todos
 ```
 
-`neon deploy` is an alias for `neon config apply` and deploys everything declared in `neon.ts`. `neon functions get` prints the function's public URL. The first request to a `/todos` route creates the table if it does not exist. The examples below use `$URL` for the function URL.
+`neon deploy` is an alias for `neon config apply` and deploys everything declared in `neon.ts`. `neon functions get` prints the function's public URL. The first request to a `/todos` route creates the table if it does not exist. The examples below use `$URL` for that URL without the trailing slash.
 
 ```bash
 # Describe the API
@@ -72,7 +74,7 @@ curl -X DELETE $URL/todos/1
 | `PATCH` | `/todos/{id}` | `{ "title"?: string, "completed"?: boolean }` | The updated todo, or `404` |
 | `DELETE` | `/todos/{id}` | None | `204`, or `404` |
 
-A non-numeric `{id}`, a body that isn't a JSON object, an empty `title`, or a non-boolean `completed` returns `400`. Any other path returns `404`, and another method on a known path returns `405`. Every error body is `{"error": "<message>"}`.
+A non-numeric `{id}`, a body that isn't a JSON object, an empty `title`, or a non-boolean `completed` returns `400`. Any other path returns `404`, and another method on a known path returns `405`. If a query fails, the API returns `503` and logs the error. Every error body is `{"error": "<message>"}`.
 
 ## Run locally
 

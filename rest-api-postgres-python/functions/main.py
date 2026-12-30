@@ -1,4 +1,5 @@
 import asyncio
+import logging
 import os
 import re
 from contextlib import asynccontextmanager
@@ -13,6 +14,8 @@ from psycopg_pool import AsyncConnectionPool
 LIST_LIMIT = 100
 MAX_ID = 2_147_483_647
 TODO_COLUMNS = "id, title, completed, created_at"
+
+log = logging.getLogger("rest-api")
 
 pool = AsyncConnectionPool(
     os.environ.get("DATABASE_URL", ""),
@@ -64,6 +67,12 @@ app = FastAPI(lifespan=lifespan)
 async def http_error(request: Request, exc: HTTPException):
     # Unknown paths (404) and methods (405) answer in the same shape as the routes.
     return JSONResponse({"error": exc.detail}, status_code=exc.status_code, headers=exc.headers)
+
+
+@app.exception_handler(Exception)
+async def unexpected(request: Request, exc: Exception):
+    log.exception("[rest-api] request failed")
+    return error("The database is unavailable", 503)
 
 
 def error(message: str, status: int) -> JSONResponse:

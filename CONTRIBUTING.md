@@ -132,7 +132,7 @@ modules:
 | Field | Rule |
 | --- | --- |
 | `runtime` | `python314`. Leave it out for a Node template. |
-| `entrypoint` | Required. The ASGI app as `module:attr`, such as `main:app`. The CLI writes it to `neon.ts` as the function's `entrypoint`. |
+| `entrypoint` | Required. The ASGI app as `module:attr`, such as `main:app`. The CLI writes it to `neon.ts` as the function's `entrypoint`, unless it is `main:app`, the default. |
 | `files` | Required. The project's files, relative to `functions/`, including `pyproject.toml`. Each one is copied into the function's directory as it is, keeping its subdirectory. Leave `uv.lock` out. |
 
 - `layout` is `router`, and there are no `operations` or `dependencies`. The project's

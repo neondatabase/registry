@@ -161,12 +161,12 @@ def ident(name: str) -> sql.Identifier:
 
 async def build_csv(conn: AsyncConnection, user_id: str, total: int) -> str:
     query = sql.SQL(
-        """SELECT {columns}, {key} AS page_key FROM {table}
+        """SELECT {columns} FROM {table}
            WHERE {user} = %s AND (%s::bigint IS NULL OR {key} > %s::bigint)
            ORDER BY {key}
            LIMIT %s"""
     ).format(
-        columns=sql.SQL(", ").join(map(ident, COLUMNS)),
+        columns=sql.SQL(", ").join(map(ident, [*COLUMNS, KEY_COLUMN])),
         table=ident(TABLE),
         user=ident(USER_COLUMN),
         key=ident(KEY_COLUMN),
@@ -175,13 +175,14 @@ async def build_csv(conn: AsyncConnection, user_id: str, total: int) -> str:
     after_key = None
     fetched = 0
     while fetched < total:
-        cur = await conn.execute(query, (user_id, after_key, after_key, PAGE_SIZE))
+        # A prepared statement gets a generic plan, which reads the user's earlier rows again for every page.
+        cur = await conn.execute(query, (user_id, after_key, after_key, PAGE_SIZE), prepare=False)
         page = await cur.fetchall()
         if not page:
             break
         parts.extend(",".join(csv_cell(row[c]) for c in COLUMNS) + "\n" for row in page)
         fetched += len(page)
-        after_key = page[-1]["page_key"]
+        after_key = page[-1][KEY_COLUMN]
     return "".join(parts)
 
 

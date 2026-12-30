@@ -143,12 +143,13 @@ async def process_event(delivery_id: str, again: bool = False) -> Outcome:
         row = await cur.fetchone()
         if row is None:
             cur = await conn.execute(
-                "SELECT locked_until > now() AS locked FROM webhook_events WHERE delivery_id = %s", (delivery_id,)
+                "SELECT processed_at IS NOT NULL AS processed FROM webhook_events WHERE delivery_id = %s",
+                (delivery_id,),
             )
             stored = await cur.fetchone()
             if stored is None:
                 return "not_found"
-            return "in_progress" if stored["locked"] else "processed"
+            return "processed" if stored["processed"] and not again else "in_progress"
 
     try:
         await handle_event(row["event_type"], row["payload"])

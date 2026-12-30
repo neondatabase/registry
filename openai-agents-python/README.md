@@ -29,6 +29,10 @@ neon config add ai-gateway
 
 This sets `aiGateway: true` in `neon.ts`. AI Gateway requires prepaid credits and a project in a supported region. See the [AI Gateway quickstart](https://neon.com/docs/ai-gateway/get-started) and [prepaid credits](https://neon.com/docs/ai-gateway/prepaid-credits).
 
+## Authentication
+
+Function URLs are public, and this template doesn't add authentication, so anyone with the URL can call these routes and spend AI Gateway credits. Before you expose the function, check a bearer token in each route or use [Managed Better Auth](https://neon.com/docs/auth/overview).
+
 ## Deploy
 
 Deploy so Neon provisions the gateway and pulls `NEON_AI_GATEWAY_BASE_URL` and `NEON_AI_GATEWAY_TOKEN` into `.env.local`:
@@ -89,10 +93,6 @@ The response looks like this:
 ```
 
 Change the `Contact` model in `main.py` to extract the fields your app needs.
-
-## Authentication
-
-Function URLs are public, and this template doesn't add authentication, so anyone with the URL can call these routes and spend AI Gateway credits. Before you expose the function, check a bearer token in each route or use [Managed Better Auth](https://neon.com/docs/auth/overview).
 
 ## Errors
 

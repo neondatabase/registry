@@ -68,7 +68,7 @@ curl -s -o orders.csv "${URL%/}/export" \
   -H "authorization: Bearer $ACCESS_TOKEN"
 ```
 
-The response depends on how many rows the user has:
+The test user has no orders yet, so the file holds only the header row. The response depends on how many rows the user has:
 
 | Rows              | Response                                                                                              |
 | ----------------- | ----------------------------------------------------------------------------------------------------- |
