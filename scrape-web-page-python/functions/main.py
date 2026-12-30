@@ -144,7 +144,12 @@ async def check_public_url(url: str) -> str | None:
 http: aiohttp.ClientSession | None = None
 pool = AsyncConnectionPool(
     os.environ.get("DATABASE_URL", ""),
+    # Scale to zero closes idle connections. Keep few of them, and test each one before use: the
+    # pool waits longer after every dead connection it finds.
+    min_size=0,
     max_size=5,
+    max_idle=30,
+    check=AsyncConnectionPool.check_connection,
     open=False,
     kwargs={"row_factory": dict_row},
 )
