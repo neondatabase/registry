@@ -130,6 +130,26 @@ Package: loops
 Project URL: https://github.com/loops-so/loops-js
 Copyright: Copyright (c) 2024 Loops
 
+Package: message-layer
+Project URL: https://github.com/neon-solutions/message-layer
+Copyright: Copyright (c) 2026 agent-tooling
+
+Package: fastapi (Python)
+Project URL: https://github.com/fastapi/fastapi
+Copyright: Copyright (c) 2018 Sebastián Ramírez
+
+Package: markdownify (Python)
+Project URL: https://github.com/matthewwithanm/python-markdownify
+Copyright: Copyright 2012-2018 Matthew Tretter
+
+Package: openai-agents (Python)
+Project URL: https://github.com/openai/openai-agents-python
+Copyright: Copyright (c) 2025 OpenAI
+
+Package: pyjwt (Python)
+Project URL: https://github.com/jpadilla/pyjwt
+Copyright: Copyright (c) 2015-2022 José Padilla
+
 ISC License
 
 This Software contains code from the following open source projects, licensed under the ISC license (https://opensource.org/licenses/ISC).
@@ -137,6 +157,14 @@ This Software contains code from the following open source projects, licensed un
 Package: linkedom
 Project URL: https://github.com/WebReflection/linkedom
 Copyright: Copyright (c) 2021, Andrea Giammarchi, @WebReflection
+
+BSD 3-Clause License
+
+This Software contains code from the following open source projects, licensed under the BSD 3-Clause license (https://opensource.org/licenses/BSD-3-Clause).
+
+Package: lxml (Python)
+Project URL: https://github.com/lxml/lxml
+Copyright: Copyright (c) 2004 Infrae. All rights reserved.
 
 Apache License 2.0
 
@@ -241,3 +269,27 @@ Copyright: Copyright 2025 Google LLC
 Package: @neon/oauth
 Project URL: https://github.com/neondatabase/neon-pkgs
 Copyright: Copyright @neon/oauth Authors.
+
+Package: aiohttp (Python)
+Project URL: https://github.com/aio-libs/aiohttp
+Copyright: Copyright aio-libs contributors.
+
+Package: boto3 (Python)
+Project URL: https://github.com/boto/boto3
+Copyright: Copyright 2013-2017 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+
+Package: google-adk (Python)
+Project URL: https://github.com/google/adk-python
+Copyright: Copyright 2026 Google LLC
+
+Package: readability-lxml (Python)
+Project URL: https://github.com/buriy/python-readability
+Copyright: Copyright (c) 2010 Arc90 Inc; Copyright (c) 2010-2026 Mozilla and Contributors
+
+GNU Lesser General Public License v3.0
+
+Some templates in this Software use the following open source projects, licensed under the LGPL-3.0 license (https://www.gnu.org/licenses/lgpl-3.0.html). Their code is not part of this Software. It is installed from PyPI when a template is used.
+
+Package: psycopg, psycopg-binary, psycopg-pool (Python)
+Project URL: https://github.com/psycopg/psycopg
+Copyright: Copyright (C) 2020 The Psycopg Team

@@ -408,6 +408,7 @@ command (`npx -y neon@latest` by default; 9.20.0 or later).
 - [ ] The template is listed, and `node .github/scripts/check-registry.mjs <id>` passes.
 - [ ] Every operation was run once with `neon dev`.
 - [ ] Dependencies are pinned and come from the provider's official SDK.
+- [ ] A package that no other template uses has an entry in [NOTICE](NOTICE), under its license.
 - [ ] Every `process.env` read, other than the variables Neon injects, is declared in
       `environment`, and no secret or default key is hard-coded.
 - [ ] No network calls at import time, and no telemetry the user didn't ask for.
