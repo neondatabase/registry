@@ -21,22 +21,25 @@ neon functions new basic        # scaffold one into the current project
 
 This repo is where templates are added and edited. The `registry/` folder in
 [neondatabase/examples](https://github.com/neondatabase/examples/tree/main/registry) is an older
-copy that stays for the readers that still need it:
+copy that stays for the older CLI versions that still need it:
 
 | Reader | Reads |
 | --- | --- |
 | `neon` 9.4.0 and later | this repo first, then the `examples` copy for ids that aren't here |
 | `neon` 8.11.0 to 9.3.2 | the `examples` copy |
-| [neon.com/functions/templates](https://neon.com/functions/templates) | the `examples` copy, until neon.com switches to this repo |
+| [neon.com/functions/templates](https://neon.com/functions/templates) | this repo |
 
 A merge to `main` reaches `neon` 9.4.0 and later in about five minutes, without a CLI release. The
 CLI reads `registry.json` from `raw.githubusercontent.com` and takes the template's files from the
-repo's tarball.
+repo's tarball. neon.com shows the change within about an hour.
 
 Every `neon` version from 8.11.2 validates `registry.json` and each `template.json` against the
 schemas at `https://neon.com/functions/registry/schemas/`, so `$schema` must point there. neon.com
-serves them from the `examples` copy until it switches. See
-[Changing the schema](CONTRIBUTING.md#changing-the-schema).
+serves them from `schemas/` here. See [Changing the schema](CONTRIBUTING.md#changing-the-schema).
+
+`https://neon.com/functions/registry/registry.json` serves the index of the `examples` copy, for
+`neon` 8.11.0 to 9.3.2. To read the current index, use
+`https://raw.githubusercontent.com/neondatabase/registry/main/registry.json`.
 
 ## Categories
 

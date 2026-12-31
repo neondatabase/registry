@@ -423,10 +423,9 @@ command (`npx -y neon@latest` by default; 9.20.0 or later).
 The format is enforced by the Neon CLI's parser (`REGISTRY_CONTRACT` in
 `packages/cli/src/functions/registry.ts` in
 [neondatabase/neon-pkgs](https://github.com/neondatabase/neon-pkgs)) and the JSON Schemas in
-`schemas/` here. Keep them in agreement. neon.com serves the schemas at
-`https://neon.com/functions/registry/schemas/`, from the copy in `neondatabase/examples` until it
-switches to this repo, so until then a schema change also needs a PR there. Only add to a schema:
-every `neon` version from 8.11.2 validates against the served copy.
+`schemas/` here, which neon.com serves at `https://neon.com/functions/registry/schemas/`. Keep them
+in agreement. Only add to a schema: every `neon` version from 8.11.2 validates against the served
+copy.
 
 Change the CLI first for fields the parser uses. A field the published CLI does not know about is
 either ignored or makes the template invalid for every user on that version, so do not use a new
